@@ -294,6 +294,7 @@ def extract_slice(src: str, max_chars: int = 16000, offset_idx: int = 0) -> str:
 
 
 def propose_patch(api_key: str, model: str, rel_file: str, src: str, metrics: str, history: List[str], r_idx: int) -> Tuple[str, Optional[str]]:
+    raise RuntimeError("OpenRouter access is disabled in this fork for safety.")
     focused = extract_slice(src, max_chars=16000, offset_idx=r_idx)
     prompt = (
         f"You are an elite Rust systems & 3D CAD I/O engineer.\n"
@@ -379,6 +380,7 @@ def main() -> None:
     patches_dir.mkdir(parents=True, exist_ok=True)
     state_path = out_dir / "w4_state.json"
     log_jsonl = out_dir / "w4_t5_log.jsonl"
+    raise SystemExit("OpenRouter access is disabled in this fork for safety.")
     api_key = os.environ.get("OPENROUTER_API_KEY", "").strip() or Path("/content/.openrouter_key").read_text().strip()
 
     t0 = time.perf_counter()

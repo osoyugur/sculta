@@ -172,6 +172,7 @@ def run_single_trial(
 
 
 def main() -> None:
+    raise SystemExit("OpenRouter access is disabled in this fork for safety.")
     api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not api_key:
         raise SystemExit("OPENROUTER_API_KEY env var required")

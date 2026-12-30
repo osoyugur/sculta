@@ -54,6 +54,7 @@ def count_toks(text: str) -> int:
 
 
 def load_api_key() -> str:
+    raise SystemExit("OpenRouter access is disabled in this fork for safety.")
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if key:
         return key
@@ -72,6 +73,7 @@ def call_openrouter(
     max_tokens: int = 3200,
     temperature: float = 0.0,
 ) -> Tuple[str, Dict[str, Any]]:
+    raise RuntimeError("OpenRouter access is disabled in this fork for safety.")
     reasoning_cfg = {"enabled": False} if "hy4" in model else {"effort": "low"}
     payload = {
         "model": model,

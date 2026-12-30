@@ -103,6 +103,7 @@ def call_openrouter_level(
     level: str,
     temperature: float = 0.0,
 ) -> Tuple[str, Dict[str, Any]]:
+    raise RuntimeError("OpenRouter access is disabled in this fork for safety.")
     rcfg, max_tokens = reasoning_config(level)
     payload = {
         "model": model,

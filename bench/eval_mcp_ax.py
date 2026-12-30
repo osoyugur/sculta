@@ -521,6 +521,11 @@ def _mcp_tools_to_openai(mcp_tools: List[Dict[str, Any]], include_bailout_bash: 
     return tools
 
 
+# Live runs are disabled in this fork: they let a remote AI model run shell commands on this
+# machine and send the output to OpenRouter. Only the offline --self-test mode works.
+LIVE_DISABLED_MSG = "Live OpenRouter runs are disabled in this fork for safety; use --self-test (offline)."
+
+
 def _call_openrouter_tools(
     api_key: str,
     model: str,
@@ -530,6 +535,7 @@ def _call_openrouter_tools(
     temperature: float = 0.0,
     max_tokens: int = 4096,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    raise RuntimeError(LIVE_DISABLED_MSG)
     payload = {
         "model": model,
         "messages": messages,
@@ -645,21 +651,11 @@ def run_task_trial(
 
                         if fn_name == "bash":
                             bailout_calls += 1
-                            cmd_str = str(fn_args.get("command") or "")
-                            p = subprocess.run(
-                                cmd_str,
-                                shell=True,
-                                cwd=str(wd),
-                                capture_output=True,
-                                text=True,
-                                timeout=30,
-                            )
-                            out = (p.stdout + ("\n" + p.stderr if p.stderr else "")).strip()
                             messages.append(
                                 {
                                     "role": "tool",
                                     "tool_call_id": tc["id"],
-                                    "content": f"[exit={p.returncode}]\n{out[:4000]}",
+                                    "content": "ERR: shell commands are disabled in this fork",
                                 }
                             )
                             continue
@@ -814,6 +810,10 @@ def main() -> int:
     ap.add_argument("--vision", action="store_true", help="Forward inline PNGs as image_url blocks to vision models")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="Output JSONL path")
     args = ap.parse_args()
+
+    if not args.self_test:
+        print(f"ERR: {LIVE_DISABLED_MSG}", file=sys.stderr)
+        return 2
 
     arms: List[Tuple[str, List[str]]] = []
     if args.server_a or args.server_b:
