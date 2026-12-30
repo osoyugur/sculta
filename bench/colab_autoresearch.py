@@ -1274,6 +1274,7 @@ def mutate_rust_params(src: str, param_specs: List[Tuple[str, str, float, float,
 # ---------------------------------------------------------------------------
 
 def get_openrouter_key() -> Optional[str]:
+    return None  # OpenRouter access is disabled in this fork for safety.
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if key:
         return key
@@ -1295,6 +1296,7 @@ def propose_llm_patch(
     metrics_summary: str,
     history: List[str],
 ) -> Tuple[str, Optional[str]]:
+    raise RuntimeError("OpenRouter access is disabled in this fork for safety.")
     prompt = (
         f"You are an elite Rust computational geometry & performance optimization engineer.\n"
         f"Target file: `{rel_file}` (pure Rust, zero new crates, 100% deterministic!).\n\n"

@@ -214,6 +214,7 @@ PRICING_PER_M = {
 
 
 def load_api_key() -> str:
+    raise SystemExit("OpenRouter access is disabled in this fork for safety.")
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if key:
         return key
@@ -237,6 +238,7 @@ def call_openrouter(
     max_tokens: int = 3200,
     reasoning_effort: str = "low",
 ) -> Tuple[str, Dict[str, Any]]:
+    raise RuntimeError("OpenRouter access is disabled in this fork for safety.")
     payload: Dict[str, Any] = {
         "model": model,
         "messages": messages,

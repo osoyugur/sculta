@@ -129,6 +129,7 @@ def cargo_env() -> Dict[str, str]:
 
 
 def get_openrouter_key(drive_dir: Optional[Path] = None) -> Optional[str]:
+    return None  # OpenRouter access is disabled in this fork for safety.
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if key:
         return key
@@ -405,6 +406,7 @@ def propose_llm_patch(
     history: List[str],
     focus_hint: str = "",
 ) -> Tuple[str, Optional[str]]:
+    raise RuntimeError("OpenRouter access is disabled in this fork for safety.")
     focused = extract_focused_slice(src, max_chars=16000, focus_hint=focus_hint)
     prompt = (
         f"You are an elite Rust computational geometry, systems performance, and DSL engineer.\n"
@@ -1401,6 +1403,7 @@ def eval_track3_offline() -> Tuple[bool, Dict[str, Any]]:
 
 def eval_track3_online_1shot(api_key: str, model: str, max_tasks: int = 5) -> Tuple[bool, Dict[str, Any]]:
     """Evaluate 1-shot Sculta-Pipe accuracy (WT=ok + IoU) per spec token on eval_complex_abc tasks."""
+    return False, {"error": "OpenRouter access is disabled in this fork for safety."}
     sys.path.insert(0, str(ROOT / "bench"))
     try:
         import eval_complex_abc as abc_mod  # type: ignore
